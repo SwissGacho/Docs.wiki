@@ -15,6 +15,7 @@ Attribute | Optional |  Example | Description
 --- | --- | --- | ---
 "type" | No | "Login" |
 "token" | No | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
+"name" | Yes | "LoginComponent" | Name of the connection usually derived from the owning frontend component
 "user" | Yes | "mike" | Username, mandatory if no session or previous token provided
 "ses_token" | Yes | "7898ihoefb78t6987fhzveoiezt" | Valid session token
 "prev_token" | Yes | "bg6t67vbiuouzr678bou" | Valid token from a previous connection
