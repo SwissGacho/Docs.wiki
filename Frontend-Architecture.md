@@ -1,0 +1,1 @@
+The component interactions during startup is shown in FrontendStartupSequenceDiagram.gaphor.
