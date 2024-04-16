@@ -38,3 +38,13 @@ Attribute |  Example | Description
 "type" | "Bye" |
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
 "reason" | "Access denied" | Reason for not granting access
+
+## Log Message
+
+Request the server to log a message.
+Attribute |  Example | Description
+--- | --- | ---
+"type" | "Bye" |
+"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
+"log_level" | "info" | Severity of log message. Any value from: debug, info, warning, error, critical
+"message" | "Something peculiar has happened" | Message text to be logged
