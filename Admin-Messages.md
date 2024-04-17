@@ -48,3 +48,4 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
 "log_level" | "info" | Severity of log message. Any value from: debug, info, warning, error, critical
 "message" | "Something peculiar has happened" | Message text to be logged
+"caller" | "ConnectionService.handleHandshakeMessages" | Optional information of the calling method.
