@@ -57,4 +57,29 @@ Attribute |  Example | Description
 --- | --- | ---
 "type" | "setup" |
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
-"user_mode" | "single" | User mode: either `single` or `multi`
+"user_mode" | "single" | Optional user mode: either `single` or `multi`. Default is `single`.
+"admin_user" | see below | Object, mandatory for user mode `multi`, ignored for user mede `single`
+"dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration/_edit#determine-the-database))
+"db" | "SQLite" | DBMS to ne used. Currently supported: `"SQLite"`
+"db_cfg" | see below | Configuration object for DB.
+
+#### Admin User
+Attribute |  Example | Description
+--- | --- | ---
+"name" | "Max" | Login name for the initial user with admin rights
+"password" | "HardToGuess?" | Initial password for the admin user.
+
+#### SQLite DB Config
+Attribute |  Example | Description
+--- | --- | ---
+"file" | "money_pilot.sqlite.db" | Absolute path to DB file.
+
+#### MySQL/MariaDB DB Config
+Attribute |  Example | Description
+--- | --- | ---
+"host" | "localhost" | Hostname or IP address of DB server.
+"db" | "mp" | Database name (schema name) to be used.
+"dbuser" | "mp" | Application user name to login to the DB.
+"password" | "WhoKnows" | Password for 'dbuser'.
+
+
