@@ -29,6 +29,8 @@ The [[frontend]] is an Angular single page application, for the moment served by
 
 # Security and Authentication
 
+During regular startup the procedure described below is followed to establish connection from the Frontend to the Backend. When the application is started the first time (or when the Backend cannot find a valid database) a special procedure is executed described in [[Setup Configuration]].
+
 ## Login Mechanism
 
 1. 1. When the Frontend is launched, it automatically creates and maintains a WebSocket connection to a backend instance. In this state, the backend will only process login requests with credentials.
