@@ -15,7 +15,7 @@ Attribute | Optional |  Example | Description
 --- | --- | --- | ---
 "type" | No | "Login" |
 "token" | No | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
-"name" | Yes | "LoginComponent" | Name of the connection usually derived from the owning frontend component
+"component" | Yes | "LoginComponent" | Name of the connection usually derived from the owning frontend component
 "user" | Yes | "mike" | Username, mandatory if no session or previous token provided
 "ses_token" | Yes | "7898ihoefb78t6987fhzveoiezt" | Valid session token
 "prev_token" | Yes | "bg6t67vbiuouzr678bou" | Valid token from a previous connection
@@ -82,4 +82,13 @@ Attribute |  Example | Description
 "dbuser" | "mp" | Application user name to login to the DB.
 "password" | "WhoKnows" | Password for 'dbuser'.
 
+## Echo Message
 
+The `EchoMessage` should only be used for testing purposes.
+The frontend as well as the backend should send the contained payload on the specified connection.
+Attribute |  Example | Description
+--- | --- | ---
+"type" | "echo" |
+"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
+"component" | "AppComponent_1" | `component` attribute given in the `LoginMessage` of the connection the echo is requested for.
+"payload" | "{ill formatted message}" | Content to be sent on the requested connection. This would be usually a random message or any arbitrary text.
