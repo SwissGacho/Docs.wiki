@@ -1,4 +1,3 @@
-# Setup Configuration
 The Setup Configuration procedure is executed if the Backend cannot determine a valid database using the 'Determine the Database' steps.
 
 ## Determine the Database
