@@ -59,7 +59,7 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
 "user_mode" | "single" | Optional user mode: either `single` or `multi`. Default is `single`.
 "admin_user" | see below | Object, mandatory for user mode `multi`, ignored for user mede `single`
-"dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration/_edit#determine-the-database))
+"dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
 "db" | "SQLite" | DBMS to ne used. Currently supported: `"SQLite"`
 "db_cfg" | see below | Configuration object for DB.
 
