@@ -57,30 +57,37 @@ Attribute |  Example | Description
 --- | --- | ---
 "type" | "setup" |
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
-"user_mode" | "single" | Optional user mode: either `single` or `multi`. Default is `single`.
-"admin_user" | see below | Object, mandatory for user mode `multi`, ignored for user mede `single`
+"configuration" | [see below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#configuration) | Object describing DB configuration and user mode
+"admin_user" | [see below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#admin-user) | Object, mandatory for user mode `multi`, ignored for user mode `single`
 "dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
-"db" | "SQLite" | DBMS to ne used. Currently supported: `"SQLite"`
-"db_cfg" | see below | Configuration object for DB.
+
+#### Configuration
+Attribute |  Example | Description
+--- | --- | ---
+"app" | {"userMode":"single"} | App configuration with user mode: either `single` or `multi`
+"dbConfig" | see below | Object containing DB configuration, see either [SQLite DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#sqlite-db-config) or [MySQL/MariaDB DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#mysqlmariadb-db-config)
+"dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
+
+#### SQLite DB Config
+Attribute |  Example | Description
+--- | --- | ---
+"db" | "SQLite" | always "SQLite"
+"file" | "money_pilot.sqlite.db" | Absolute path to DB file.
+
+#### MySQL/MariaDB DB Config
+Attribute |  Example | Description
+--- | --- | ---
+"db" | "MariaDB" | always "MariaDB"
+"host" | "localhost" | Hostname or IP address of DB server.
+"db" | "mp" | Database name (schema name) to be used.
+"dbuser" | "mp" | Application user name to login to the DB.
+"password" | "WhoKnows" | Password for 'dbuser'.
 
 #### Admin User
 Attribute |  Example | Description
 --- | --- | ---
 "name" | "Max" | Login name for the initial user with admin rights
 "password" | "HardToGuess?" | Initial password for the admin user.
-
-#### SQLite DB Config
-Attribute |  Example | Description
---- | --- | ---
-"file" | "money_pilot.sqlite.db" | Absolute path to DB file.
-
-#### MySQL/MariaDB DB Config
-Attribute |  Example | Description
---- | --- | ---
-"host" | "localhost" | Hostname or IP address of DB server.
-"db" | "mp" | Database name (schema name) to be used.
-"dbuser" | "mp" | Application user name to login to the DB.
-"password" | "WhoKnows" | Password for 'dbuser'.
 
 ## Echo Message
 
