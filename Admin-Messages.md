@@ -57,15 +57,15 @@ Attribute |  Example | Description
 --- | --- | ---
 "type" | "setup" |
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
-"configuration" | [see below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#configuration) | Object describing DB configuration and user mode
-"admin_user" | [see below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#admin-user) | Object, mandatory for user mode `multi`, ignored for user mode `single`
+"configuration" | [see 'Configuration' below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#configuration) | Object describing DB configuration and user mode
+"admin_user" | [see 'Admin User' below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#admin-user) | Object, mandatory for user mode `multi`, ignored for user mode `single`
 "dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
 
 #### Configuration
 Attribute |  Example | Description
 --- | --- | ---
 "app" | {"userMode":"single"} | App configuration with user mode: either `single` or `multi`
-"dbConfig" | see below | Object containing DB configuration, see either [SQLite DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#sqlite-db-config) or [MySQL/MariaDB DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#mysqlmariadb-db-config)
+"dbConfig" | see below | Object containing DB configuration, see below either [SQLite DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#sqlite-db-config) or [MySQL/MariaDB DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#mysqlmariadb-db-config)
 "dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
 
 #### SQLite DB Config
