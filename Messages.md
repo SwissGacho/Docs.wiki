@@ -5,4 +5,6 @@ Attribute | Description
 "token" | Connection token associated with current WebSocket connection
 "status" | Optional status code. This attribute is set only when the sender is in a status that needs some action by the receiver.
 
-## [[Admin Messages]]
+### [[Admin Messages]]
+
+### [[Data Messages]]
