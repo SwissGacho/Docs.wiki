@@ -7,6 +7,7 @@ On startup the Backend searches for the DB configuration file. If a configuratio
 * A file named `configuration.json` is searched at the following locations and the first file found is used:
   1. Active directory of the application invocation.
   1. Application root directory (location if the main `.py` file)
+  1. Home directory of the user executing the application.
 
 ## Setup Configuration Procedure
 The following steps are followed if the Backend cannot determine a valid database:
