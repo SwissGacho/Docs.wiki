@@ -6,7 +6,6 @@ Attribute |  Example | Description
 "type" | "Hello" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | This token should be used in all following messages in both directions
 "status" | "NoDB" | Optional status set to `NoDB` if the backend has no access to a DB and the frontend is required to provide the DB configuration.
-"search_path" | ["C:\\Users\\heinz\\Git", "C:\\Users\\heinz"] | Optional list of directories searched for the configuration file. Mandatory if `status` is `NoDB`. The first entry in the list is the default location to store the configuration file.
 
 ## Login Message
 
