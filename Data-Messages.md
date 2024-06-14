@@ -22,4 +22,4 @@ Attribute |  Example | Description
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | Requested object type .
 "id" | 5 | Identifier of the requested object.
-"payload" | {"id": 5, "name": "Michael"} | JSON formatted content of the object. See [[Business Objects]] for the structure.
+"payload" | {"id": 5, "username": "Mike", "name": "Michael Underwriter"} | JSON formatted content of the object. See [[Business Model]] for the structure.
