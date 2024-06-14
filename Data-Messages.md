@@ -9,7 +9,7 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "account" | Type of the object requested.
-"id" | 51 | Value identifying the object (attribute data type depends on the object type)
+"index" | 51 | Value identifying the object (attribute data type depends on the object type)
 
 ## Object Message
 
@@ -21,5 +21,5 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | Requested object type .
-"id" | 5 | Identifier of the requested object.
+"index" | 5 | Identifier of the requested object.
 "payload" | {"id": 5, "username": "Mike", "name": "Michael Underwriter"} | JSON formatted content of the object. See [[Business Model]] for the structure.
