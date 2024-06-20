@@ -17,9 +17,22 @@ The server sends a requested [Business Object](https://github.com/SwissGacho/Doc
 The delivered payload depends on the object type.
 Attribute |  Example | Description
 --- | --- | ---
-"type" | "Fetch" | 
+"type" | "Object" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | Requested object type .
 "index" | 5 | Identifier of the requested object.
 "payload" | {"id": 5, "username": "Mike", "name": "Michael Underwriter"} | JSON formatted content of the object. See [[Business Model]] for the structure.
+
+## Store Message
+
+The Frontend sends a [Business Object](https://github.com/SwissGacho/Docs/wiki/Business-Model#account) with this message to the server when a change of content should be stored in the DB.
+The payload depends on the object type.
+Attribute |  Example | Description
+--- | --- | ---
+"type" | "Store" | 
+"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
+"status" | None | Optional status. Usually omitted.
+"object" | "user" | Requested object type .
+"index" | 5 | Identifier of the requested object.
+"payload" | {"id": 5, "username": "Mike", "name": "Michael the Great"} | JSON formatted content of the object. See [[Business Model]] for the structure.
