@@ -34,5 +34,5 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | Requested object type .
-"index" | 5 | Identifier of the changed object. `None` for a new object.
+"index" | 5 | Identifier of the changed object. `''` (empty string) for a new object.
 "payload" | {"id": 5, "username": "Mike", "name": "Michael the Great"} | JSON formatted content of the object. See [[Business Model]] for the structure.
