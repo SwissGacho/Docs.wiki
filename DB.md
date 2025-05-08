@@ -22,9 +22,10 @@ userids = await cursor.fetchall()
 
 Multiple executions can be done with the same SQL object in sequence. However if a connection is automatically closed the following statements will be run in a new connection.
 
-An SQL object can be used us an asynchronous context manager. When no connection was provided, an automatically created connection will be closed when the context is exited:
+An SQL object can be used us an asynchronous context manager. When no connection was provided, a connection will be automatically created and closed when the context is exited:
 ```
 async with SQL() as sql:
   sql.select('id').from_('users')
   userids = await (await sql.execute()).fetchall()
 ```
+When a connection is provided the context manager will do nothing when entering and exiting the context.
