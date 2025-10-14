@@ -17,5 +17,11 @@ With this subscription, observers will receive a message whenever a any instance
 
 With this subscription, the observer will be notified whenever a certain instance (identified by an id) has changes stored.
 
-## [[Account]]
-## [[User]]
+## Persistant Business Objects
+
+### [[Account]]
+### [[User]]
+
+## Transient Business Objects
+
+### [[BOList]]

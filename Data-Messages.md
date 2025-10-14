@@ -19,9 +19,7 @@ Attribute |  Example | Description
 "type" | "FetchList" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
-"parentObject" | "account" | Type of the parent object for which the children are requested.
-"parentIndex" | 156 | Value identifying the parent object (attribute data type depends on the object type)
-"object" | "user" | The type of related object that is being requested.
+"object" | "user" | The type of BusinessObject of which a list is requested.
 
 ## FetchNavigationHeaders Message
 
@@ -31,8 +29,7 @@ Attribute |  Example | Description
 "type" | "FetchList" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
-"object" | "user" | The type of object for which relations are being requested.
-"parentObject" | "account" | The type of the specific object for which navigation headers are being requested. If this is not filled, navigation headers for the tree root will be returned.
+"object" | "user" | The type of object for which relations are being requested. If this is not filled, navigation headers for the tree root will be returned.
 "parentIndex" | 156 | ID of the object for which navigation headers are being requested.
 
 ## Object Message
@@ -67,7 +64,7 @@ Attribute |  Example | Description
 "type" | "Object" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
-"NavigationHeaders" | {"headers": ["user", "account"]} | An object providing a list of strings, which are the navigation headers.
+"payload" | {"headers": ["user", "account"]} | An object providing a list of strings, which are the navigation headers.
 
 ## Store Message
 
