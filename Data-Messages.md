@@ -78,3 +78,15 @@ Attribute |  Example | Description
 "object" | "user" | Requested object type .
 "index" | 5 | Identifier of the changed object. `''` (empty string) for a new object.
 "payload" | {"id": 5, "username": "Mike", "name": "Michael the Great"} | JSON formatted content of the object. See [[Business Model]] for the structure.
+
+## ObjectSchema Message
+
+A message containing a specification for a business object. It contains the attributes of the object and their types in a JSON format.
+
+Attribute |  Example | Description
+--- | --- | ---
+"type" | "Store" | 
+"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
+"status" | None | Optional status. Usually omitted.
+"object" | "user" | Requested object type.
+"payload" | {"username": "str", "validFrom": datetime} | JSON formatted list of the objects attributes. Valid types: int, float, str, date, datetime, dict, flag, relation.<targetType> 
