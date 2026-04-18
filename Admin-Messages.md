@@ -28,6 +28,7 @@ Attribute |  Example | Description
 "type" | "Welcome" |
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "ses_token" | "7898ihoefb78t6987fhzveoiezt" | Session token
+"version_info" | {"version": "1.0.0"} | Optional. Version information of the application. Only sent on the primary connection.
 
 ## Bye Message
 
@@ -49,23 +50,55 @@ Attribute |  Example | Description
 "message" | "Something peculiar has happened" | Message text to be logged
 "caller" | "ConnectionService.handleHandshakeMessages" | Optional information of the calling method.
 
-## SetupMessage
+## FetchSetup Message
 
-Setup configuration for the DB and user mode.
+The frontend sends this message during the setup procedure to request the current configuration state from the backend.
 Attribute |  Example | Description
 --- | --- | ---
-"type" | "setup" |
+"type" | "FetchSetup" |
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
+"object" | "setup_config" | Type of the requested setup object. Currently always `setup_config`.
+"index" | "" | Optional identifier of the requested object.
+
+## ObjectSetup Message
+
+The backend sends this message in response to a `FetchSetup` message, providing the current configuration state for the setup dialogue.
+Attribute |  Example | Description
+--- | --- | ---
+"type" | "ObjectSetup" |
+"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
+"object" | "setup_config" | Type of the returned setup object.
+"index" | "" | Identifier of the returned object.
+"payload" | [see 'Setup Payload' below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#setup-payload) | Object describing the current configuration state.
+
+#### Setup Payload
+Attribute |  Example | Description
+--- | --- | ---
+"system" | {"os": "Linux"} | System information from the application configuration.
+"search_path" | ["/etc/moneypilot", "/home/user"] | List of paths searched for the DB configuration file.
+"db_paths" | ["/var/lib/moneypilot"] | List of paths where DB files are located.
+
+## StoreSetup Message
+
+The frontend sends this message during the setup procedure to store the configuration provided by the user.
+Attribute |  Example | Description
+--- | --- | ---
+"type" | "StoreSetup" |
+"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
+"payload" | [see 'Store Setup Payload' below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#store-setup-payload) | Object containing the new configuration to be stored.
+
+#### Store Setup Payload
+Attribute |  Example | Description
+--- | --- | ---
 "configuration" | [see 'Configuration' below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#configuration) | Object describing DB configuration and user mode
-"admin_user" | [see 'Admin User' below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#admin-user) | Object, mandatory for user mode `multi`, ignored for user mode `single`
-"dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
+"dbcfg_file" | "configuration.json" | Relative or absolute file path for the DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
+"adminuser" | [see 'Admin User' below](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#admin-user) | Object, mandatory for user mode `multi`, ignored for user mode `single`
 
 #### Configuration
 Attribute |  Example | Description
 --- | --- | ---
 "app" | {"userMode":"single"} | App configuration with user mode: either `single` or `multi`
-"dbConfig" | see below | Object containing DB configuration, see below either [SQLite DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#sqlite-db-config) or [MySQL/MariaDB DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#mysqlmariadb-db-config)
-"dbcfg_file" | "configuration.json" | Relative or absolute file path for DB configuration file (see [Determine the Database](https://github.com/SwissGacho/Docs/wiki/Setup-Configuration#determine-the-database))
+"db_cfg" | see below | Object containing DB configuration, see below either [SQLite DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#sqlite-db-config) or [MySQL/MariaDB DB Config](https://github.com/SwissGacho/Docs/wiki/Admin-Messages#mysqlmariadb-db-config)
 
 #### SQLite DB Config
 Attribute |  Example | Description
@@ -94,7 +127,7 @@ The `EchoMessage` should only be used for testing purposes.
 The frontend as well as the backend should send the contained payload on the specified connection.
 Attribute |  Example | Description
 --- | --- | ---
-"type" | "echo" |
+"type" | "Echo" |
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" |
 "component" | "AppComponent_1" | `component` attribute given in the `LoginMessage` of the connection the echo is requested for.
 "payload" | "{ill formatted message}" | Content to be sent on the requested connection. This would be usually a random message or any arbitrary text.

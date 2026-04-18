@@ -20,17 +20,28 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | The type of BusinessObject of which a list is requested.
+"conditions" | {"role": "admin"} | Optional filter conditions to restrict the returned list.
 
 ## FetchNavigationHeaders Message
 
 This message requests a list of the possible relationships a type of [Business Objects](https://github.com/SwissGacho/Docs/wiki/Business-Model#account) can have. The headers are returned with a NavigationHeaders Message.
 Attribute |  Example | Description
 --- | --- | ---
-"type" | "FetchList" | 
+"type" | "FetchNavigationHeaders" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | The type of object for which relations are being requested. If this is not filled, navigation headers for the tree root will be returned.
 "parentIndex" | 156 | ID of the object for which navigation headers are being requested.
+
+## FetchSchema Message
+
+This message requests the attribute schema of a [Business Object](https://github.com/SwissGacho/Docs/wiki/Business-Model#account) type. The schema is returned with an ObjectSchema Message.
+Attribute |  Example | Description
+--- | --- | ---
+"type" | "FetchSchema" | 
+"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
+"status" | None | Optional status. Usually omitted.
+"object" | "user" | The type of BusinessObject whose schema is requested.
 
 ## Object Message
 
@@ -50,7 +61,7 @@ Attribute |  Example | Description
 An outgoing message that contains identifying information for an object list. The list is a transient business object with filter criteria to provide a list of all [Business Objects] in the database of a certain type that match the criteria.
 Attribute |  Example | Description
 --- | --- | ---
-"type" | "Object" | 
+"type" | "ObjectList" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "index" | 12 | ID of the transient business object that describes the list. Can be used to unsubscribe from the list
@@ -61,7 +72,7 @@ Attribute |  Example | Description
 Contains a list of navigation headers that describe relations of a particular [Business Object] to other business objects.
 Attribute |  Example | Description
 --- | --- | ---
-"type" | "Object" | 
+"type" | "NavigationHeaders" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "payload" | {"headers": ["user", "account"]} | An object providing a list of strings, which are the navigation headers.
@@ -85,8 +96,8 @@ A message containing a specification for a business object. It contains the attr
 
 Attribute |  Example | Description
 --- | --- | ---
-"type" | "Store" | 
+"type" | "ObjectSchema" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | Requested object type.
-"payload" | {"username": "str", "validFrom": datetime} | JSON formatted list of the objects attributes. Valid types: int, float, str, date, datetime, dict, flag, relation.<targetType> 
+"payload" | {"username": {"type": "str", "flags": {}, "access_level": "read_write"}} | JSON object mapping each attribute name to its schema descriptor. Each descriptor contains: `type` (one of: int, float, str, date, datetime, dict, flag, relation), `flags` (optional constraints, e.g. enum values or relation target type), and `access_level` (one of: read_only, read_write, write_only).
