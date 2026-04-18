@@ -31,7 +31,7 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "status" | None | Optional status. Usually omitted.
 "object" | "user" | The type of object for which relations are being requested. If this is not filled, navigation headers for the tree root will be returned.
-"parentIndex" | 156 | ID of the object for which navigation headers are being requested.
+"index" | 156 | ID of the object for which navigation headers are being requested.
 
 ## FetchSchema Message
 
