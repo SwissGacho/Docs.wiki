@@ -55,4 +55,12 @@ Reading the configuration from the DB happens late during the application start.
 ### Set Log-Level in Configuration File
 The configuration file is primarily used to configure the database access. By nature the configuration file is interpreted earlier then reading the configuration from DB. If log messages while connecting to the DB should be displayed, the log configuration can be included in this file. The configuration file might look like:
 ```json
+{
+    "db_cfg": {"db": "SQLite", "file": "C:\\ProgramData\\moneypilot\\money_pilot.sqlite.db"},
+    "logging": {
+        "moneypilot": "info", 
+        "moneypilot.database.dbms": "info", 
+        "moneypilot.database.dbms.sqlite": "debug"
+    }
+}
 ```
