@@ -21,8 +21,8 @@ Log messages can be configured for package or module specific loggers using the 
 Known log-levels are: `DEBUG`, `INFO`, `WARNING`, `ERROR` and `CRITICAL`. Log-levels are not case sensitive.
 
 ## Setting the Log-Level of Loggers
-Logging is configured as a nested dictionary in the configuration and is located under the top level key `logging`. The log configuration is a nested dictionary with the following special main level keys:
-- `default`: specify the general log-level (including imported libraries)
+Logging is configured as a nested dictionary in the configuration and is located under the top level key `logging`. The log configuration is a nested dictionary with the following special keys:
+- `default`: Specify the log-level of the parent logger. If this key is used under the main key (`logging`), this will configure the root logger (including imported libraries).
 
 Any other key is interpreted as the name of a logger. The value for a logger key is either a log-level or a dictionary of configurations for sub-loggers. Loggers can be specified either using the dot notation or nested dictionaries. The following configurations are equivalent:
 
