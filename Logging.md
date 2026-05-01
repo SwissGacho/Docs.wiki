@@ -1,11 +1,11 @@
 Currently log messages are sent only to the console (the shell that started the app). The log-level for general messages is set to WARNING by default. This affects any messages issued by imported libraries. The log-level for messages issued by the application code is set to INFO by default.
 
-Log-levels can be changed in 3 ways:
-1. In the configuration in the DB
-1. In the configuration file.
+Log-levels can be changed in 3 ways, listed here from highest to lowest precedence:
 1. On the commandline
+1. In the configuration file.
+1. In the configuration in the DB
 
-See below when during the application startup changes start to affect logging. The commandline takes precedence over the the configuration file which takes precedence over DB configuration.
+See the sections below for when each source takes effect during startup.
 
 The log-level can be set for any logger and will affect also loggers hierarchically below the specified logger. For each package and for each module a logger can be specified according to the import hierarchy. Top level loggers (just below the root) are:
 - `moneypilot`
@@ -29,31 +29,26 @@ Logging is configured as a nested dictionary in the configuration and is located
 
 Any other key is interpreted as the name of a logger. The value for a logger key is either a log-level or a dictionary of configurations for sub-loggers. Loggers can be specified either using the dot notation or nested dictionaries. 
 
-### Set Log-Level in Configuration
-Reading the configuration from the DB happens late during the application start. Only after the DB connection is set up and the configuration has been read the log configuration takes effect. The full configuration in the DB might look like:
-```json
-{
-  "app": {
-      "userMode": "single"
-  },
-  "logging": {
-    "default": "warning",
-    "moneypilot": {
-      "level": "info",
-      "database": {
-        "dbms": {
-          "level": "info",
-          "sqlite": "debug"
-        }
-      }
-    }
-  }
-}
+### Set Log-Level on the Commandline
+Log-level configuration can be passed directly on the commandline using the notation `key[.key]*=value`. The key path mirrors the nesting of the configuration dictionary. Each dot-separated segment corresponds to one level of nesting.
+
+Examples:
+```bash
+python money_pilot.py logging.default=debug
+python money_pilot.py logging.moneypilot=debug
+python money_pilot.py logging.moneypilot.database.dbms=info
+python money_pilot.py logging.moneypilot.database.dbms.sqlite=debug
 ```
 
+Multiple configuration items can be combined on one commandline:
+```bash
+python money_pilot.py logging.moneypilot.database.dbms.level=debug logging.moneypilot.database.dbms.db_base=off
+```
+
+Commandline arguments take effect immediately when the application starts, before any configuration file or database configuration is read. They take precedence over both the configuration file and the DB configuration.
 
 ### Set Log-Level in Configuration File
-The configuration file is primarily used to configure the database access. By nature the configuration file is interpreted earlier then reading the configuration from DB. If log messages while connecting to the DB should be displayed, the log configuration can be included in this file. The configuration file might look like:
+The configuration file is primarily used to configure the database access. It is read earlier than the DB configuration. If log messages while connecting to the DB should be displayed, the log configuration can be included in this file. The configuration file might look like:
 ```json
 {
   "db_cfg": {
@@ -76,31 +71,37 @@ The configuration file is primarily used to configure the database access. By na
 
 The format and semantics of the `logging` section are identical to the configuration in the DB.
 
-### Set Log-Level on the Commandline
-Log-level configuration can be passed directly on the commandline using the notation `key[.key]*=value`. The key path mirrors the nesting of the configuration dictionary. Each dot-separated segment corresponds to one level of nesting.
-
-Examples:
-```bash
-python money_pilot.py logging.default=debug
-python money_pilot.py logging.moneypilot=debug
-python money_pilot.py logging.moneypilot.database.dbms=info
-python money_pilot.py logging.moneypilot.database.dbms.sqlite=debug
+### Set Log-Level in Configuration
+Reading the configuration from the DB happens late during the application start. Only after the DB connection is set up and the configuration has been read does the log configuration take effect. The full configuration in the DB might look like:
+```json
+{
+  "app": {
+      "userMode": "single"
+  },
+  "logging": {
+    "default": "warning",
+    "moneypilot": {
+      "level": "info",
+      "database": {
+        "dbms": {
+          "level": "info",
+          "sqlite": "debug"
+        }
+      }
+    }
+  }
+}
 ```
-
-Multiple configuration items can be combined on one commandline:
-```bash
-python money_pilot.py logging.moneypilot.database.dbms.level=debug logging.moneypilot.database.dbms.db_base=off
-```
-
-Commandline arguments take effect immediately when the application starts, before any configuration file or database configuration is read. They are the earliest source of log configuration and they take precedence over the configuration file and the DB configuration.
 
 ### Usage of the `level` Key
-Basically the following configurations both set the level of logger `moneypilot.database.dbms` to `INFO`:
+A logger can be configured either as a plain string (the level) or as a dictionary. The dictionary form is required whenever you also need to configure sub-loggers. Using a plain string replaces the entire subtree configuration for that logger.
+
+For example, both of the following set the level of logger `moneypilot.database.dbms` to `INFO`:
 ```json
 {"logging": {"moneypilot": {"database": {"dbms": "info"}}}}
 {"logging": {"moneypilot": {"database": {"dbms": {"level": "info"}}}}}
 ```
-However the first does not allow to set the logger `moneypilot.database.dbms.sqlite`. If you want to set it to `DEBUG` only one of the following works:
+However, the first (plain string) form does not allow configuring sub-loggers such as `moneypilot.database.dbms.sqlite`. To set that sub-logger to `DEBUG` as well, only the dictionary form works:
 ```json
 {"logging": {"moneypilot": {"database": {"dbms": {"level": "info", "sqlite": "DEBUG"}}}}}
 {"logging": {"moneypilot": {"database": {"dbms": {"level": "info", "sqlite": {"level": "DEBUG"}}}}}}
