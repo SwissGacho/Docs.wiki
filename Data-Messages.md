@@ -11,17 +11,6 @@ Attribute |  Example | Description
 "object" | "account" | Type of the object requested.
 "index" | 51 | Value identifying the object (attribute data type depends on the object type)
 
-## FetchList Message
-
-A list of [Business Objects](https://github.com/SwissGacho/Docs/wiki/Business-Model#account) is requested by this message
-Attribute |  Example | Description
---- | --- | ---
-"type" | "FetchList" | 
-"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
-"status" | None | Optional status. Usually omitted.
-"object" | "user" | The type of BusinessObject of which a list is requested.
-"conditions" | {"role": "admin"} | Optional filter conditions to restrict the returned list.
-
 ## FetchNavigationHeaders Message
 
 This message requests a list of the possible relationships a type of [Business Objects](https://github.com/SwissGacho/Docs/wiki/Business-Model#account) can have. The headers are returned with a NavigationHeaders Message.
@@ -55,17 +44,6 @@ Attribute |  Example | Description
 "object" | "user" | Requested object type .
 "index" | 5 | Identifier of the requested object.
 "payload" | {"id": 5, "username": "Mike", "name": "Michael Underwriter"} | JSON formatted content of the object. See [[Business Model]] for the structure.
-
-## ObjectList Message
-
-An outgoing message that contains identifying information for an object list. The list is a transient business object with filter criteria to provide a list of all [Business Objects] in the database of a certain type that match the criteria.
-Attribute |  Example | Description
---- | --- | ---
-"type" | "ObjectList" | 
-"token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
-"status" | None | Optional status. Usually omitted.
-"index" | 12 | ID of the transient business object that describes the list. Can be used to unsubscribe from the list
-"payload" | {"objects": [12, 16, 20]} | List of ids of the objects that match the criteria
 
 ## NavigationHeaders Message
 
